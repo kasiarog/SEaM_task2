@@ -1,0 +1,6 @@
+toothbrush                          0.99
+flour                               4.98
+  2.49 * 2
+milk                                1.50
+
+Total:                              7.47

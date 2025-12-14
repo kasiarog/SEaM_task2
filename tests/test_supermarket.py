@@ -1,33 +1,145 @@
 import unittest
 
+from approvaltests import verify
 from model_objects import Product, SpecialOfferType, ProductUnit
+from receipt_printer import ReceiptPrinter
 from shopping_cart import ShoppingCart
 from teller import Teller
 from tests.fake_catalog import FakeCatalog
 
 
 class SupermarketTest(unittest.TestCase):
-    def test_ten_percent_discount(self):
-        catalog = FakeCatalog()
-        toothbrush = Product("toothbrush", ProductUnit.EACH)
-        catalog.add_product(toothbrush, 0.99)
+    def setUp(self):
+        self.catalog = FakeCatalog()
+        self.cart = ShoppingCart()
+        self.teller = Teller(self.catalog)
 
-        apples = Product("apples", ProductUnit.KILO)
-        catalog.add_product(apples, 1.99)
+        self.toothbrush = Product("toothbrush", ProductUnit.EACH)
+        self.apples = Product("apples", ProductUnit.KILO)
+        self.flour = Product("flour", ProductUnit.EACH)
+        self.toothpaste = Product("toothpaste", ProductUnit.EACH)
+        self.chocolate = Product("chocolate", ProductUnit.EACH)
+        self.oranges = Product("oranges", ProductUnit.KILO)
 
-        teller = Teller(catalog)
-        teller.add_special_offer(SpecialOfferType.TEN_PERCENT_DISCOUNT, toothbrush, 10.0)
+        self.catalog.add_product(self.toothbrush, 0.99)
+        self.catalog.add_product(self.apples, 1.99)
+        self.catalog.add_product(self.flour, 2.49)
+        self.catalog.add_product(self.toothpaste, 1.79)
+        self.catalog.add_product(self.chocolate, 4.69)
+        self.catalog.add_product(self.oranges, 1.50)
 
-        cart = ShoppingCart()
-        cart.add_item_quantity(apples, 2.5)
+    def test_twenty_percent_discount(self):
+        self.teller.add_special_offer(SpecialOfferType.TEN_PERCENT_DISCOUNT, self.apples, 20.0)
+        self.cart.add_item_quantity(self.apples, 2.5)
+        receipt = self.teller.checks_out_articles_from(self.cart)
 
-        receipt = teller.checks_out_articles_from(cart)
+        verify(ReceiptPrinter(40).print_receipt(receipt))
 
-        self.assertAlmostEqual(receipt.total_price(), 4.975, places=2)
-        self.assertEqual([], receipt.discounts)
-        self.assertEqual(1, len(receipt.items))
-        receipt_item = receipt.items[0]
-        self.assertEqual(apples, receipt_item.product)
-        self.assertEqual(1.99, receipt_item.price)
-        self.assertAlmostEqual(receipt_item.total_price, 2.5 * 1.99, places=2)
-        self.assertEqual(2.5, receipt_item.quantity)
+    def test_basic_shopping_no_offers(self):
+        self.cart.add_item_quantity(self.flour, 2)
+        self.cart.add_item_quantity(self.oranges, 1)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_three_for_two(self):
+        self.teller.add_special_offer(SpecialOfferType.THREE_FOR_TWO, self.toothbrush, 0)
+        self.cart.add_item_quantity(self.toothbrush, 3)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_three_for_two_multiple_groups(self):
+        self.teller.add_special_offer(SpecialOfferType.THREE_FOR_TWO, self.toothbrush, 0)
+        self.cart.add_item_quantity(self.toothbrush, 6)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_three_for_two_not_enough_items(self):
+        self.teller.add_special_offer(SpecialOfferType.THREE_FOR_TWO, self.toothbrush, 0)
+        self.cart.add_item_quantity(self.toothbrush, 2)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_five_for_amount(self):
+        self.teller.add_special_offer(SpecialOfferType.FIVE_FOR_AMOUNT, self.toothpaste, 7.49)
+        self.cart.add_item_quantity(self.toothpaste, 5)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_five_for_amount_multiple_groups(self):
+        self.teller.add_special_offer(SpecialOfferType.FIVE_FOR_AMOUNT, self.toothpaste, 7.49)
+        self.cart.add_item_quantity(self.toothpaste, 10)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_five_for_amount_with_remainder(self):
+        self.teller.add_special_offer(SpecialOfferType.FIVE_FOR_AMOUNT, self.toothpaste, 7.49)
+        self.cart.add_item_quantity(self.toothpaste, 7)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_five_for_amount_not_enough_items(self):
+        self.teller.add_special_offer(SpecialOfferType.FIVE_FOR_AMOUNT, self.toothpaste, 7.49)
+        self.cart.add_item_quantity(self.toothpaste, 3)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_two_for_amount(self):
+        self.teller.add_special_offer(SpecialOfferType.TWO_FOR_AMOUNT, self.chocolate, 0.99)
+        self.cart.add_item_quantity(self.chocolate, 2)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_two_for_amount_multiple_groups(self):
+        self.teller.add_special_offer(SpecialOfferType.TWO_FOR_AMOUNT, self.chocolate, 0.99)
+        self.cart.add_item_quantity(self.chocolate, 6)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_two_for_amount_with_remainder(self):
+        self.teller.add_special_offer(SpecialOfferType.TWO_FOR_AMOUNT, self.chocolate, 0.99)
+        self.cart.add_item_quantity(self.chocolate, 3)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_two_for_amount_not_enough_items(self):
+        self.teller.add_special_offer(SpecialOfferType.TWO_FOR_AMOUNT, self.chocolate, 0.99)
+        self.cart.add_item_quantity(self.chocolate, 1)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_mixed_cart_multiple_offers(self):
+        self.teller.add_special_offer(SpecialOfferType.THREE_FOR_TWO, self.toothbrush, 0)
+        self.teller.add_special_offer(SpecialOfferType.TEN_PERCENT_DISCOUNT, self.apples, 20.0)
+        self.teller.add_special_offer(SpecialOfferType.TEN_PERCENT_DISCOUNT, self.flour, 10.0)
+        self.teller.add_special_offer(SpecialOfferType.FIVE_FOR_AMOUNT, self.toothpaste, 7.49)
+        self.teller.add_special_offer(SpecialOfferType.TWO_FOR_AMOUNT, self.chocolate, 0.99)
+
+        self.cart.add_item_quantity(self.toothbrush, 3)
+        self.cart.add_item_quantity(self.apples, 2.0)
+        self.cart.add_item_quantity(self.flour, 2)
+        self.cart.add_item_quantity(self.toothpaste, 5)
+        self.cart.add_item_quantity(self.chocolate, 4)
+        self.cart.add_item_quantity(self.oranges, 1)
+
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))
+
+    def test_add_item_single_quantity(self):
+        self.cart.add_item(self.flour)
+        self.cart.add_item(self.flour)
+        receipt = self.teller.checks_out_articles_from(self.cart)
+
+        verify(ReceiptPrinter(40).print_receipt(receipt))

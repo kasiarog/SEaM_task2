@@ -1,0 +1,4 @@
+toothpaste                          5.37
+  1.79 * 3
+
+Total:                              5.37

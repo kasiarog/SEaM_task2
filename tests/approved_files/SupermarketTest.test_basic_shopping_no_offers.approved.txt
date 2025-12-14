@@ -1,0 +1,5 @@
+flour                               4.98
+  2.49 * 2
+oranges                             1.50
+
+Total:                              6.48

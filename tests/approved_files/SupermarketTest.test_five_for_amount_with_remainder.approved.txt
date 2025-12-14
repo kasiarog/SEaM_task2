@@ -1,0 +1,5 @@
+toothpaste                         12.53
+  1.79 * 7
+5 for 7.49 (toothpaste)            -1.46
+
+Total:                             11.07

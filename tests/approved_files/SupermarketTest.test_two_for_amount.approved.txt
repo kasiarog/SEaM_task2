@@ -1,0 +1,5 @@
+chocolate                           9.38
+  4.69 * 2
+2 for 0.99 (chocolate)             -8.39
+
+Total:                              0.99
