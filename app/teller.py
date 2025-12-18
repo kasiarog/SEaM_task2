@@ -1,5 +1,5 @@
-from model_objects import Offer
-from receipt import Receipt
+from app.models.offer_types import choose_offer_type
+from app.receipt import Receipt
 
 
 class Teller:
@@ -8,8 +8,11 @@ class Teller:
         self.catalog = catalog
         self.offers = {}
 
-    def add_special_offer(self, offer_type, product, argument):
-        self.offers[product] = Offer(offer_type, product, argument)
+    def add_special_offer(self, offer_type, product,  amount=None, percent=None):
+        if amount:
+            self.offers[product] = choose_offer_type(offer_type, product, amount=amount)
+        else:
+            self.offers[product] = choose_offer_type(offer_type, product, percent=percent)
 
     def checks_out_articles_from(self, the_cart):
         receipt = Receipt()

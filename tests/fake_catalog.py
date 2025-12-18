@@ -1,4 +1,4 @@
-from catalog import SupermarketCatalog
+from app.catalog import SupermarketCatalog
 
 
 class FakeCatalog(SupermarketCatalog):

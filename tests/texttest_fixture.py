@@ -7,10 +7,11 @@ texttest -a sr -d .
 import sys,csv
 from pathlib import Path
 
-from model_objects import Product, SpecialOfferType, ProductUnit
-from receipt_printer import ReceiptPrinter
-from shopping_cart import ShoppingCart
-from teller import Teller
+from app.models.product import Product, ProductUnit
+from app.models.offer_types import SpecialOfferType
+from app.utils.receipt_printer import ReceiptPrinter
+from app.shopping_cart import ShoppingCart
+from app.teller import Teller
 from tests.fake_catalog import FakeCatalog
 
 

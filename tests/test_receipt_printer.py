@@ -1,9 +1,10 @@
 import unittest
 
 from approvaltests import verify
-from model_objects import Product, ProductUnit, Discount
-from receipt import Receipt
-from receipt_printer import ReceiptPrinter
+from app.models.discount import Discount
+from app.models.product import Product, ProductUnit
+from app.receipt import Receipt
+from app.utils.receipt_printer import ReceiptPrinter
 
 
 class ReceiptPrinterTest(unittest.TestCase):
