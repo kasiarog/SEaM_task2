@@ -1,2 +1,3 @@
 approvaltests
 python-dateutil
+ruff

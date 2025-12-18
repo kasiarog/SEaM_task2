@@ -4,7 +4,8 @@ Start texttest from a command prompt in the same folder as this file with this c
 texttest -a sr -d .
 """
 
-import sys,csv
+import sys
+import csv
 from pathlib import Path
 
 from app.models.product import Product, ProductUnit
