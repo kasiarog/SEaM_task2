@@ -13,7 +13,7 @@ load_dotenv()
 
 class SpecialOfferType(Enum):
     THREE_FOR_TWO = 1
-    TEN_PERCENT_DISCOUNT = 2
+    PERCENT_DISCOUNT = 2
     TWO_FOR_AMOUNT = 3
     FIVE_FOR_AMOUNT = 4
     BUNDLE = 5
@@ -58,7 +58,7 @@ class TwoForAmountOffer(Offer):
         return Discount(product, "2 for " + str(self.amount), -discount_n)
 
 
-class TenPercentDiscountOffer(Offer):
+class PercentDiscountOffer(Offer):
     def __init__(self, product, percent):
         super().__init__(product)
         self.percent = percent
@@ -139,8 +139,8 @@ def choose_offer_type(offer_type: SpecialOfferType, product, amount=None, percen
         return TwoForAmountOffer(product, amount)
     if offer_type == SpecialOfferType.FIVE_FOR_AMOUNT:
         return FiveForAmountOffer(product, amount)
-    if offer_type == SpecialOfferType.TEN_PERCENT_DISCOUNT:
-        return TenPercentDiscountOffer(product, percent)
+    if offer_type == SpecialOfferType.PERCENT_DISCOUNT:
+        return PercentDiscountOffer(product, percent)
     if offer_type == SpecialOfferType.BUNDLE:
         return BundleOffer(product, percent)
     return Offer(product)

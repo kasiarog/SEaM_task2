@@ -11,6 +11,8 @@ which included initializing necessary classes, adding some exemplary data and ad
 Test methods were constructed to experiment with every Offer type. Within the offer types I tried to cover some positive and negative tests. At the 
 end of each test method I used the `verify()` method from `approvaltests` module to compare the received outcome with the approved one.
 
+There is also a file `tests/test_receipt_printer` with test cases for a receipt printer. It covers printing different combinations of receipts.
+
 ## Refactor
 #### This refactor was carried out gradually, so the description may be slightly outdated - it shows the changes on a timeline
 1. Too long method `shopping_cart.handle_offers()` - splitted it to model_objects.Offer.calculate_discount() method. 
@@ -23,11 +25,12 @@ end of each test method I used the `verify()` method from `approvaltests` module
    - the usage is different depending on the used parameters 
 3. I separated a big god class `Offer` which stood for a lot of offers. Instead I splitted it into separate classes, each responsible for one type of offer. 
 For this purpose I added the `choose_offer_type()` helper function.
-4. File structure changed s lot:
+4. Changed `TenPercentDiscount` offer to a `PercentDiscount` - now it is more flexible and can be reused with another percentage discounts.
+5. File structure changed s lot:
    - `app` folder - contains the basic functionality of the application
    - `app/models` folder - contains models that were previously stored in `model_objects`
    - `app/utils` folder - for helper functions and classes. It contains receipt printing class.
-5. In order to provide a clean code I used `ruff` linter.
+6. In order to provide a clean code I used `ruff` linter.
 
 ## Feature 1 - Discounted bundles 
 To add this feature, it was necessary to make several changes to the code - not just only adding the feature.
@@ -58,6 +61,19 @@ or whether it has been already used.
 
 ## Feature 3 - Loyalty program
 
+To implement this feature such changes happened:
+ - I added `LoyaltyAccount` model - it implements the account that is needed to store the credit points. It uses three important parameters:
+   - points_balance - amount of points on the account,
+   - points_per_dollar - points eared per a dollar spent on shopping,
+   - dollars_per_point - dollars that can be spent for a point unit.
+   
+   It implements basic methods for managing the loyalty program: adding points, using points and calculating earned points. 
+ - Extended the checkout at Teller logic. Now it can also service loyalty program. 
+ - Extended `Receipt` and `ReceiptPrinter` classes to include points.
+ - Added another environment variables for points conversion rates.
+ - Tests for the new functionality are in `tests/test_loyalty_program.py` file.
+
 
 ## Cleanup
-- Tests were cleaned up - changed their names, changed structure - so that it will represent the structure of the code
+- Tests were cleaned up - changed their names, changed structure - so that it will represent the structure of the code\
+- Linter check and format

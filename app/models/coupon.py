@@ -22,10 +22,7 @@ class Coupon:
         self.used = False
 
     def is_valid(self, current_date=None):
-        return (
-            not self.used
-            and self.valid_from <= current_date <= self.valid_to
-        )
+        return not self.used and self.valid_from <= current_date <= self.valid_to
 
     def mark_as_used(self):
         self.used = True
@@ -46,15 +43,19 @@ class CouponManager:
 
         product = self.coupon.product[0]
         unit_price = catalog.unit_price(product)
-        discountable_quantity = min(self.coupon.discount_quantity, quantity - self.coupon.required_quantity)
+        discountable_quantity = min(
+            self.coupon.discount_quantity, quantity - self.coupon.required_quantity
+        )
         if discountable_quantity <= 0:
             return None
 
-        discount_amount = discountable_quantity * unit_price * (self.coupon.discount_percent / 100.0)
+        discount_amount = (
+            discountable_quantity * unit_price * (self.coupon.discount_percent / 100.0)
+        )
         self.coupon.mark_as_used()
 
         return Discount(
             product,
             f"Coupon: {self.coupon.discount_percent}% off {discountable_quantity}",
-            -discount_amount
+            -discount_amount,
         )

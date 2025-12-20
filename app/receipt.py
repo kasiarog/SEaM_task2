@@ -10,14 +10,18 @@ class Receipt:
     def __init__(self):
         self._items = []
         self._discounts = []
+        self.points_earned = 0
+        self.points_used = 0
+        self.points_discount = 0.0
 
     def total_price(self):
         total = 0
-        for item in self.items:
+        for item in self._items:
             total += item.total_price
-        for discount in self.discounts:
+        for discount in self._discounts:
             total += discount.discount_amount
-        return total
+        total -= self.points_discount
+        return max(0, total)
 
     def add_product(self, product, quantity, price, total_price):
         self._items.append(ReceiptItem(product, quantity, price, total_price))

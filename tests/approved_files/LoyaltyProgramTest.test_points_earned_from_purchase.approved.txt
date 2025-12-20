@@ -1,0 +1,7 @@
+apples                              3.98
+  1.99 * 2.000
+flour                               2.49
+
+Total:                              6.47
+
+Points earned: 6

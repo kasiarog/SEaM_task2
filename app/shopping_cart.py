@@ -42,6 +42,8 @@ class ShoppingCart:
     def handle_coupons(self, receipt, catalog, coupons, current_date):
         for coupon in coupons:
             coupon_offer = CouponManager(coupon, current_date)
-            discount = coupon_offer.calculate_discount(self._product_quantities, catalog)
+            discount = coupon_offer.calculate_discount(
+                self._product_quantities, catalog
+            )
             if discount:
                 receipt.add_discount(discount)

@@ -15,8 +15,21 @@ class ReceiptPrinter:
             discount_presentation = self.print_discount(discount)
             result += discount_presentation
 
+        if receipt.points_used > 0:
+            points_discount_line = self.format_line_with_whitespace(
+                f"Points used: {receipt.points_used}",
+                f"-{self.print_price(receipt.points_discount)}",
+            )
+            result += points_discount_line
+
         result += "\n"
         result += self.present_total(receipt)
+
+        if receipt.points_earned > 0:
+            result += "\n"
+            points_earned_line = f"Points earned: {receipt.points_earned}\n"
+            result += points_earned_line
+
         return str(result)
 
     def print_receipt_item(self, item):
@@ -36,10 +49,12 @@ class ReceiptPrinter:
         line += "\n"
         return line
 
-    def print_price(self, price):
+    @staticmethod
+    def print_price(price):
         return "%.2f" % price
 
-    def print_quantity(self, item):
+    @staticmethod
+    def print_quantity(item):
         if ProductUnit.EACH == item.product.unit:
             return str(item.quantity)
         else:

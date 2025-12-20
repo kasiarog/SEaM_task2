@@ -31,7 +31,7 @@ class SupermarketTest(unittest.TestCase):
 
     def test_twenty_percent_discount(self):
         self.teller.add_special_offer(
-            SpecialOfferType.TEN_PERCENT_DISCOUNT, (self.apples,), percent=20.0
+            SpecialOfferType.PERCENT_DISCOUNT, (self.apples,), percent=20.0
         )
         self.cart.add_item_quantity((self.apples,), 2.5)
         receipt = self.teller.checks_out_articles_from(self.cart)
@@ -149,10 +149,10 @@ class SupermarketTest(unittest.TestCase):
             SpecialOfferType.THREE_FOR_TWO, (self.toothbrush,), amount=0
         )
         self.teller.add_special_offer(
-            SpecialOfferType.TEN_PERCENT_DISCOUNT, (self.apples,), percent=20.0
+            SpecialOfferType.PERCENT_DISCOUNT, (self.apples,), percent=20.0
         )
         self.teller.add_special_offer(
-            SpecialOfferType.TEN_PERCENT_DISCOUNT, (self.flour,), percent=10.0
+            SpecialOfferType.PERCENT_DISCOUNT, (self.flour,), percent=10.0
         )
         self.teller.add_special_offer(
             SpecialOfferType.FIVE_FOR_AMOUNT, (self.toothpaste,), amount=7.49

@@ -32,7 +32,9 @@ class SupermarketCouponsTest(unittest.TestCase):
         self.teller.add_coupon(self.coupon)
         self.cart.add_item_quantity((self.orange_juice,), 12)
 
-        receipt = self.teller.checks_out_articles_from(self.cart, current_date=parse_date("2025-11-14").date())
+        receipt = self.teller.checks_out_articles_from(
+            self.cart, current_date=parse_date("2025-11-14").date()
+        )
 
         verify(ReceiptPrinter(40).print_receipt(receipt))
 
@@ -40,7 +42,9 @@ class SupermarketCouponsTest(unittest.TestCase):
         self.teller.add_coupon(self.coupon)
         self.cart.add_item_quantity((self.orange_juice,), 8)
 
-        receipt = self.teller.checks_out_articles_from(self.cart, current_date=parse_date("2025-11-14").date())
+        receipt = self.teller.checks_out_articles_from(
+            self.cart, current_date=parse_date("2025-11-14").date()
+        )
 
         verify(ReceiptPrinter(40).print_receipt(receipt))
 
@@ -48,17 +52,23 @@ class SupermarketCouponsTest(unittest.TestCase):
         self.teller.add_coupon(self.coupon)
         self.cart.add_item_quantity((self.orange_juice,), 12)
 
-        receipt = self.teller.checks_out_articles_from(self.cart, current_date=parse_date("2025-11-16").date())
+        receipt = self.teller.checks_out_articles_from(
+            self.cart, current_date=parse_date("2025-11-16").date()
+        )
 
         verify(ReceiptPrinter(40).print_receipt(receipt))
 
     def test_coupon_single_use(self):
         self.teller.add_coupon(self.coupon)
         self.cart.add_item_quantity((self.orange_juice,), 12)
-        self.teller.checks_out_articles_from(self.cart, current_date=parse_date("2025-11-14").date())
+        self.teller.checks_out_articles_from(
+            self.cart, current_date=parse_date("2025-11-14").date()
+        )
 
         cart2 = ShoppingCart()
         cart2.add_item_quantity((self.orange_juice,), 12)
-        receipt2 = self.teller.checks_out_articles_from(cart2, current_date=parse_date("2025-11-14").date())
+        receipt2 = self.teller.checks_out_articles_from(
+            cart2, current_date=parse_date("2025-11-14").date()
+        )
 
         verify(ReceiptPrinter(40).print_receipt(receipt2))

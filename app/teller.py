@@ -22,7 +22,9 @@ class Teller:
     def add_coupon(self, coupon):
         self.coupons.append(coupon)
 
-    def checks_out_articles_from(self, cart, current_date=date.today()):
+    def checks_out_articles_from(
+        self, cart, current_date=date.today(), loyalty_account=None, points_to_use=0
+    ):
         receipt = Receipt()
         product_quantities = cart.items
         for pq in product_quantities:
@@ -37,5 +39,22 @@ class Teller:
         cart.handle_offers(receipt, self.offers, self.catalog)
         if self.coupons:
             cart.handle_coupons(receipt, self.catalog, self.coupons, current_date)
+
+        if loyalty_account:
+            total_before_points = receipt.total_price()
+
+            if points_to_use > 0:
+                actual_points_used, points_discount = loyalty_account.use_points(
+                    points_to_use
+                )
+                receipt.points_used = actual_points_used
+                receipt.points_discount = points_discount
+                receipt.points_earned = 0
+            else:
+                points_earned = loyalty_account.calculate_points_earned(
+                    total_before_points
+                )
+                receipt.points_earned = points_earned
+                loyalty_account.add_points(points_earned)
 
         return receipt
