@@ -1,0 +1,4 @@
+orange juice                       30.00
+  2.50 * 12
+
+Total:                             30.00

@@ -102,7 +102,7 @@ class BundleOffer(Offer):
     def __init__(self, product, percent=None):
         super().__init__(product)
         if percent is None:
-            percent = os.getenv("BUNDLE_OFFER_DISCOUNT_PERCENT", "10.0")
+            percent = os.getenv("DEFAULT_BUNDLE_OFFER_DISCOUNT_PERCENT", "10.0")
         self.percent = float(percent)
         bundle_name = "+".join([p.name for p in self.product])
         self.display_product = Product(bundle_name, ProductUnit.EACH)

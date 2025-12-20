@@ -1,0 +1,5 @@
+orange juice                       20.00
+  2.50 * 8
+Coupon: 50.0% off 2 (orange juice) -2.50
+
+Total:                             17.50
