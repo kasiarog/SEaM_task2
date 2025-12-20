@@ -18,24 +18,24 @@ class ReceiptPrinterTest(unittest.TestCase):
 
     def test_print_single_item_receipt(self):
         self.receipt.add_product(self.toothbrush, 1, 0.99, 0.99)
-        
+
         verify(ReceiptPrinter(40).print_receipt(self.receipt))
 
     def test_print_multiple_items_receipt(self):
         self.receipt.add_product(self.toothbrush, 1, 0.99, 0.99)
         self.receipt.add_product(self.flour, 2, 2.49, 4.98)
         self.receipt.add_product(self.milk, 1, 1.50, 1.50)
-        
+
         verify(ReceiptPrinter(40).print_receipt(self.receipt))
 
     def test_print_receipt_quantity_three(self):
         self.receipt.add_product(self.flour, 3, 2.49, 7.47)
-        
+
         verify(ReceiptPrinter(40).print_receipt(self.receipt))
 
     def test_print_receipt_with_kilo_quantity(self):
         self.receipt.add_product(self.apples, 2.5, 1.99, 4.975)
-        
+
         verify(ReceiptPrinter(40).print_receipt(self.receipt))
 
     def test_print_receipt_with_discount(self):

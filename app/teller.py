@@ -3,27 +3,32 @@ from app.receipt import Receipt
 
 
 class Teller:
-
     def __init__(self, catalog):
         self.catalog = catalog
         self.offers = {}
 
-    def add_special_offer(self, offer_type, product,  amount=None, percent=None):
+    def add_special_offer(self, offer_type, product, amount=None, percent=None):
         if amount:
             self.offers[product] = choose_offer_type(offer_type, product, amount=amount)
+        elif percent:
+            self.offers[product] = choose_offer_type(
+                offer_type, product, percent=percent
+            )
         else:
-            self.offers[product] = choose_offer_type(offer_type, product, percent=percent)
+            self.offers[product] = choose_offer_type(offer_type, product)
 
-    def checks_out_articles_from(self, the_cart):
+    def checks_out_articles_from(self, cart):
         receipt = Receipt()
-        product_quantities = the_cart.items
+        product_quantities = cart.items
         for pq in product_quantities:
             p = pq.product
+            if len(p) == 1:
+                p = p[0]
             quantity = pq.quantity
             unit_price = self.catalog.unit_price(p)
             price = quantity * unit_price
             receipt.add_product(p, quantity, unit_price, price)
 
-        the_cart.handle_offers(receipt, self.offers, self.catalog)
+        cart.handle_offers(receipt, self.offers, self.catalog)
 
         return receipt

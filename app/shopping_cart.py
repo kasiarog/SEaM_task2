@@ -1,9 +1,7 @@
 from app.models.product import ProductQuantity
-from app.models.offer import Offer
 
 
 class ShoppingCart:
-
     def __init__(self):
         self._items = []
         self._product_quantities = {}
@@ -22,14 +20,20 @@ class ShoppingCart:
     def add_item_quantity(self, product, quantity):
         self._items.append(ProductQuantity(product, quantity))
         if product in self._product_quantities.keys():
-            self._product_quantities[product] = self._product_quantities[product] + quantity
+            self._product_quantities[product] = (
+                self._product_quantities[product] + quantity
+            )
         else:
             self._product_quantities[product] = quantity
 
     def handle_offers(self, receipt, offers, catalog):
-        for product, quantity in self._product_quantities.items():
-            offer = offers.get(product, Offer(product))
-            unit_price = catalog.unit_price(product)
-            discount = offer.calculate_discount(quantity, unit_price)
+        all_items = list(offers.keys()) + [
+            p for p in self._product_quantities.keys() if p not in offers
+        ]
+        for item in all_items:
+            discount = None
+            if item in offers:
+                offer = offers[item]
+                discount = offer.calculate_discount(self._product_quantities, catalog)
             if discount:
                 receipt.add_discount(discount)
