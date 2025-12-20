@@ -13,9 +13,11 @@ end of each test method I used the `verify()` method from `approvaltests` module
 
 There is also a file `tests/test_receipt_printer` with test cases for a receipt printer. It covers printing different combinations of receipts.
 
+Disclaimer: Sooner, during work on the project, more tests will be added and the existing ones for now will slightly change.
+
 ## Refactor
 #### This refactor was carried out gradually, so the description may be slightly outdated - it shows the changes on a timeline
-1. Too long method `shopping_cart.handle_offers()` - splitted it to model_objects.Offer.calculate_discount() method. 
+1. Too long method `shopping_cart.handle_offers()` - split it to model_objects.Offer.calculate_discount() method. 
    _Disclaimer: This was done at first, when there was no differentiating between model files and classes._
    Within this method:
    - unnecessary if statements - I combined them to fit logically and then separated into subclasses
@@ -23,7 +25,7 @@ There is also a file `tests/test_receipt_printer` with test cases for a receipt 
 2. Confusing `ShoppingCart` class argument purpose called `argument`
    - the name is misleading, therefore it has evolved into two separate arguments, which are more descriptive: `argument` -> `amount`, `percent`
    - the usage is different depending on the used parameters 
-3. I separated a big god class `Offer` which stood for a lot of offers. Instead I splitted it into separate classes, each responsible for one type of offer. 
+3. I separated a big god class `Offer` which stood for a lot of offers. Instead, I split it into separate classes, each responsible for one type of offer. 
 For this purpose I added the `choose_offer_type()` helper function.
 4. Changed `TenPercentDiscount` offer to a `PercentDiscount` - now it is more flexible and can be reused with another percentage discounts.
 5. File structure changed s lot:
@@ -76,4 +78,4 @@ To implement this feature such changes happened:
 
 ## Cleanup
 - Tests were cleaned up - changed their names, changed structure - so that it will represent the structure of the code\
-- Linter check and format
+- Linter (`ruff`) check and format

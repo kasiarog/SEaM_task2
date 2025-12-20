@@ -9,7 +9,7 @@ from app.teller import Teller
 from tests.fake_catalog import FakeCatalog
 
 
-class SupermarketTest(unittest.TestCase):
+class OffersTest(unittest.TestCase):
     def setUp(self):
         self.catalog = FakeCatalog()
         self.cart = ShoppingCart()
